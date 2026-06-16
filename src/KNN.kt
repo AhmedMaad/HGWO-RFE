@@ -51,7 +51,7 @@ fun buildFolds(dataset: List<Sample>, folds: Int = 10): List<FoldSplit> {
     }
 }
 
-fun fitnessFunctionCV(
+/*fun fitnessFunctionCV(
     dataset: List<Sample>,
     folds: List<FoldSplit>
 ): (DoubleArray) -> Double {
@@ -77,6 +77,37 @@ fun fitnessFunctionCV(
             }
 
             1.0 - totalCorrect.toDouble() / totalSamples
+        }
+    }
+}*/
+
+fun fitnessFunctionCV(
+    dataset: List<Sample>,
+    folds: List<FoldSplit>
+): (DoubleArray) -> Double {
+
+    return { position ->
+        val selected = decodePosition(position)
+        if (selected.isEmpty()) {
+            Double.MAX_VALUE
+        } else {
+            var totalCorrect = 0
+            var totalSamples = 0
+
+            for (fold in folds) {
+                val trainSamples = fold.trainIndices.map { dataset[it] }
+                val testSamples  = fold.testIndices.map  { dataset[it] }
+
+                for (t in testSamples) {
+                    if (predictKNNSelected(t, trainSamples, selected) == t.label)
+                        totalCorrect++
+                    totalSamples++
+                }
+            }
+
+            val errorRate     = 1.0 - totalCorrect.toDouble() / totalSamples
+            val featureRatio  = selected.size.toDouble() / 30.0
+            0.99 * errorRate + 0.01 * featureRatio
         }
     }
 }
