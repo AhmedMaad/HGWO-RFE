@@ -42,3 +42,69 @@ fun fitnessFunction(train: List<Sample>, test: List<Sample>): (DoubleArray) -> D
         }
     }
 }
+
+fun evaluateSolution(
+    selectedFeatures: List<Int>,
+    train: List<Sample>,
+    test: List<Sample>
+): Metrics {
+
+    val reducedTrain = train.map { sample ->
+        Sample(
+            features = selectedFeatures.map {
+                sample.features[it]
+            }.toDoubleArray(),
+            label = sample.label
+        )
+    }
+
+    val reducedTest = test.map { sample ->
+        Sample(
+            features = selectedFeatures.map {
+                sample.features[it]
+            }.toDoubleArray(),
+            label = sample.label
+        )
+    }
+
+    var tp = 0
+    var tn = 0
+    var fp = 0
+    var fn = 0
+
+    for (sample in reducedTest) {
+
+        val prediction =
+            predictKNN(sample, reducedTrain)
+
+        when {
+            prediction == 1 && sample.label == 1 -> tp++
+            prediction == 0 && sample.label == 0 -> tn++
+            prediction == 1 && sample.label == 0 -> fp++
+            prediction == 0 && sample.label == 1 -> fn++
+        }
+    }
+
+    val accuracy =
+        (tp + tn).toDouble() /
+                (tp + tn + fp + fn)
+
+    val precision =
+        if (tp + fp == 0)
+            0.0
+        else
+            tp.toDouble() / (tp + fp)
+
+    val recall =
+        if (tp + fn == 0)
+            0.0
+        else
+            tp.toDouble() / (tp + fn)
+
+    return Metrics(
+        accuracy = accuracy,
+        precision = precision,
+        recall = recall,
+        featureCount = selectedFeatures.size
+    )
+}

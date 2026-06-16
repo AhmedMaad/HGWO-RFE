@@ -204,14 +204,18 @@ fun main() {
 
     val dataset = loadBreastCancerDataset("data.csv")
 
-    val shuffled = dataset.shuffled()
-    val split = (dataset.size * 0.8).toInt()
-    val train = shuffled.take(split)
-    val test = shuffled.drop(split)
-
-    val results = mutableListOf<Double>()
+    val accuracies = mutableListOf<Double>()
+    val precisions = mutableListOf<Double>()
+    val recalls = mutableListOf<Double>()
+    val featureCounts = mutableListOf<Int>()
 
     repeat(30) {
+
+        //Each run gets a different split
+        val shuffled = dataset.shuffled()
+        val split = (dataset.size * 0.8).toInt()
+        val train = shuffled.take(split)
+        val test = shuffled.drop(split)
 
         val optimizer = HybridGwoRedFox(
             dimensions = 30,
@@ -224,13 +228,27 @@ fun main() {
 
         val best = optimizer.optimize()
         val selected = decodePosition(best.position)
-        results.add(1.0 - best.fitness)
 
-        println("Best Fitness: ${best.fitness}")
-        println("Selected Features: $selected")
-        println("Feature Count: ${selected.size}") //Features column in your results table
+        val metrics = evaluateSolution(selected, train, test)
+
+        accuracies.add(metrics.accuracy)
+        precisions.add(metrics.precision)
+        recalls.add(metrics.recall)
+        featureCounts.add(metrics.featureCount)
+
+        println("Accuracy: ${metrics.accuracy}")
+        println("Precision: ${metrics.precision}")
+        println("Recall: ${metrics.recall}")
+        println("Features: ${metrics.featureCount}")
+        println("--------------------------------")
 
     }
 
-    println("Mean Accuracy: ${results.average()}")
+    println()
+    println("===== FINAL RESULTS (mean over 30 runs) =====")
+    println("Accuracy  = ${"%.4f".format(accuracies.average())}")
+    println("Precision = ${"%.4f".format(precisions.average())}")
+    println("Recall    = ${"%.4f".format(recalls.average())}")
+    println("Features  = ${"%.2f".format(featureCounts.average())}")
+
 }
