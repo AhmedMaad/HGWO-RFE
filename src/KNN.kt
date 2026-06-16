@@ -1,4 +1,3 @@
-import jdk.internal.platform.Metrics
 import kotlin.math.sqrt
 
 fun euclidean(a: DoubleArray, b: DoubleArray): Double {
@@ -23,60 +22,23 @@ fun predictKNN(sample: Sample, train: List<Sample>, k: Int = 3): Int {
     return if (ones > zeros) 1 else 0
 }
 
-fun fitnessFunction(dataset: List<Sample>): (DoubleArray) -> Double {
-
+fun fitnessFunction(train: List<Sample>, test: List<Sample>): (DoubleArray) -> Double {
     return { position ->
-
-        val selected =
-            decodePosition(position)
-
-        if (selected.isEmpty()) {
-
+        val selected = decodePosition(position)
+        if (selected.isEmpty())
             Double.MAX_VALUE
-
-        } else {
-
-            // build reduced dataset
-            val reduced = dataset.map {
-
-                val newFeatures =
-                    selected
-                        .map { i -> it.features[i] }
-                        .toDoubleArray()
-
-                Sample(
-                    newFeatures,
-                    it.label
-                )
+        else {
+            val reducedTrain = train.map { s ->
+                Sample(selected.map { i -> s.features[i] }.toDoubleArray(), s.label)
             }
-
-            //Shuffling before test/train
-            val shuffled = reduced.shuffled()
-
-            // train/test split
-            val split = (reduced.size * 0.8).toInt()
-
-            val train = shuffled.take(split)
-
-            val test = shuffled.drop(split)
-
+            val reducedTest = test.map { s ->
+                Sample(selected.map { i -> s.features[i] }.toDoubleArray(), s.label)
+            }
             var correct = 0
-
-            for (t in test) {
-
-                val pred =
-                    predictKNN(t, train)
-
-                if (pred == t.label) {
-                    correct++
-                }
+            for (t in reducedTest) {
+                if (predictKNN(t, reducedTrain) == t.label) correct++
             }
-
-            val accuracy =
-                correct.toDouble() / test.size
-
-            // minimize error
-            1.0 - accuracy
+            1.0 - correct.toDouble() / reducedTest.size
         }
     }
 }

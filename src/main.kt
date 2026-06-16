@@ -204,24 +204,33 @@ fun main() {
 
     val dataset = loadBreastCancerDataset("data.csv")
 
-    val optimizer = HybridGwoRedFox(
-        dimensions = 30,
-        populationSize = 30,
-        maxIterations = 50,
-        lowerBound = 0.0,
-        upperBound = 1.0,
-        objectiveFunction = fitnessFunction(dataset)
-    )
+    val shuffled = dataset.shuffled()
+    val split = (dataset.size * 0.8).toInt()
+    val train = shuffled.take(split)
+    val test = shuffled.drop(split)
 
-    repeat(30){
+    val results = mutableListOf<Double>()
+
+    repeat(30) {
+
+        val optimizer = HybridGwoRedFox(
+            dimensions = 30,
+            populationSize = 30,
+            maxIterations = 50,
+            lowerBound = 0.0,
+            upperBound = 1.0,
+            objectiveFunction = fitnessFunction(train, test),
+        )
+
         val best = optimizer.optimize()
         val selected = decodePosition(best.position)
-        val featureCount = selected.size //"Features"
+        results.add(1.0 - best.fitness)
 
         println("Best Fitness: ${best.fitness}")
-        println("Selected Features: ${decodePosition(best.position)}")
-        println("Feature Count: $featureCount")
+        println("Selected Features: $selected")
+        println("Feature Count: ${selected.size}") //Features column in your results table
+
     }
 
-
+    println("Mean Accuracy: ${results.average()}")
 }
