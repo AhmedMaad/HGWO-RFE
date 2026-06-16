@@ -204,44 +204,43 @@ fun main() {
 
     val dataset = loadBreastCancerDataset("data.csv")
 
-    val accuracies = mutableListOf<Double>()
-    val precisions = mutableListOf<Double>()
-    val recalls = mutableListOf<Double>()
+    val accuracies    = mutableListOf<Double>()
+    val precisions    = mutableListOf<Double>()
+    val recalls       = mutableListOf<Double>()
     val featureCounts = mutableListOf<Int>()
 
-    repeat(30) {
+    repeat(30) { run ->
 
-        //Each run gets a different split
-        val shuffled = dataset.shuffled()
-        val split = (dataset.size * 0.8).toInt()
-        val train = shuffled.take(split)
-        val test = shuffled.drop(split)
+        // ✅ Folds built ONCE per run — stable, covers all 569 samples
+        val foldIndices = buildFolds(dataset, folds = 10)
 
         val optimizer = HybridGwoRedFox(
-            dimensions = 30,
-            populationSize = 30,
-            maxIterations = 50,
-            lowerBound = 0.0,
-            upperBound = 1.0,
-            objectiveFunction = fitnessFunction(train, test),
+            dimensions        = 30,
+            populationSize    = 30,
+            maxIterations     = 50,
+            lowerBound        = 0.0,
+            upperBound        = 1.0,
+            // ✅ Same foldIndices reused for every fitness call
+            objectiveFunction = fitnessFunctionCV(dataset, foldIndices)
         )
 
-        val best = optimizer.optimize()
+        val best     = optimizer.optimize()
         val selected = decodePosition(best.position)
 
-        val metrics = evaluateSolution(selected, train, test)
+        // ✅ Final evaluation uses the exact same folds as training
+        val metrics = evaluateSolutionCV(selected, dataset, foldIndices)
 
         accuracies.add(metrics.accuracy)
         precisions.add(metrics.precision)
         recalls.add(metrics.recall)
         featureCounts.add(metrics.featureCount)
 
-        println("Accuracy: ${metrics.accuracy}")
-        println("Precision: ${metrics.precision}")
-        println("Recall: ${metrics.recall}")
-        println("Features: ${metrics.featureCount}")
+        println("Run ${run + 1}:")
+        println("  Accuracy  : ${"%.4f".format(metrics.accuracy)}")
+        println("  Precision : ${"%.4f".format(metrics.precision)}")
+        println("  Recall    : ${"%.4f".format(metrics.recall)}")
+        println("  Features  : ${metrics.featureCount}")
         println("--------------------------------")
-
     }
 
     println()
@@ -250,5 +249,4 @@ fun main() {
     println("Precision = ${"%.4f".format(precisions.average())}")
     println("Recall    = ${"%.4f".format(recalls.average())}")
     println("Features  = ${"%.2f".format(featureCounts.average())}")
-
 }
