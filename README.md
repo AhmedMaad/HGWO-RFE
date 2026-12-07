@@ -61,9 +61,7 @@ The Red Fox exploration operator updates the position of a wolf using:
 
 
 [
-
 x_d^{new}=x_d+r_1(x_{rand}-x_d)\cos(2\pi r_2)
-
 ]
 
 
@@ -99,9 +97,7 @@ The convergence parameter decreases throughout the optimization process:
 
 
 [
-
 a=2-\frac{2t}{T}
-
 ]
 
 
@@ -149,9 +145,7 @@ The fitness function is defined as:
 
 
 [
-
 Fitness=0.99\times ErrorRate+0.01\times FeatureRatio
-
 ]
 
 
@@ -161,9 +155,7 @@ Where:
 
 
 [
-
 FeatureRatio=\frac{NumberOfSelectedFeatures}{30}
-
 ]
 
 
@@ -364,25 +356,6 @@ kotlinc src/\*.kt -include-runtime -d hgwo-rfe.jar
 java -jar hgwo-rfe.jar
 
 ```
-
-
-
-## Experimental Limitations
-
-
-
-The following limitations should be considered when interpreting the reported results:
-
-
-
-- The KNN classifier uses a fixed number of neighbors ((k=3)) without automated hyperparameter tuning.
-
-- The same cross-validation folds are used during feature selection and final evaluation, which may result in slightly optimistic performance estimates.
-
-- The wrapper-based fitness evaluation introduces computational overhead because KNN is evaluated repeatedly throughout the optimization process.
-
-- The comparison with TMGWO, ISSA, and BBPSO relies on previously published results rather than independent re-implementations.
-
 
 
 ## Citation
