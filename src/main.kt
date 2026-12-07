@@ -1,3 +1,4 @@
+import java.time.LocalDateTime
 import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.cos
@@ -43,19 +44,10 @@ class HybridGwoRedFox(
 
             for (wolf in wolves) {
 
-                // -----------------------------------
-                // RED FOX EXPLORATION PHASE
-                // -----------------------------------
                 if (random.nextDouble() < 0.35) {
-
-                    redFoxExploration(wolf)
-
+                    redFoxExploration(wolf) // this wolf gets Red Fox ONLY
                 } else {
-
-                    // -----------------------------------
-                    // GWO EXPLOITATION PHASE
-                    // -----------------------------------
-                    gwoUpdate(wolf, a)
+                    gwoUpdate(wolf, a) // this wolf gets GWO ONLY
                 }
 
                 clamp(wolf.position)
@@ -202,29 +194,35 @@ class HybridGwoRedFox(
 
 fun main() {
 
+    println("Time at start: ${LocalDateTime.now().hour}:${LocalDateTime.now().minute}:${LocalDateTime.now().second}")
+
     val dataset = loadBreastCancerDataset("data.csv")
 
-    val accuracies    = mutableListOf<Double>()
-    val precisions    = mutableListOf<Double>()
-    val recalls       = mutableListOf<Double>()
+    val accuracies = mutableListOf<Double>()
+    val precisions = mutableListOf<Double>()
+    val recalls = mutableListOf<Double>()
     val featureCounts = mutableListOf<Int>()
 
     repeat(30) { run ->
 
-        // ✅ Folds built ONCE per run — stable, covers all 569 samples
+        /*
+        different folds every run
+        30 genuinely independent trials
+        results are statistically valid
+         */
         val foldIndices = buildFolds(dataset, folds = 10)
 
         val optimizer = HybridGwoRedFox(
-            dimensions        = 30,
-            populationSize    = 30,
-            maxIterations     = 50,
-            lowerBound        = 0.0,
-            upperBound        = 1.0,
-            // ✅ Same foldIndices reused for every fitness call
+            dimensions = 30,
+            populationSize = 50,
+            maxIterations = 100,
+            lowerBound = 0.0,
+            upperBound = 1.0,
+            //Same foldIndices reused for every fitness call
             objectiveFunction = fitnessFunctionCV(dataset, foldIndices)
         )
 
-        val best     = optimizer.optimize()
+        val best = optimizer.optimize()
         val selected = decodePosition(best.position)
 
         // ✅ Final evaluation uses the exact same folds as training
@@ -249,4 +247,6 @@ fun main() {
     println("Precision = ${"%.4f".format(precisions.average())}")
     println("Recall    = ${"%.4f".format(recalls.average())}")
     println("Features  = ${"%.2f".format(featureCounts.average())}")
+
+    println("Time at end: ${LocalDateTime.now().hour}:${LocalDateTime.now().minute}:${LocalDateTime.now().second}")
 }

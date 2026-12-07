@@ -1,5 +1,4 @@
 import kotlin.math.sqrt
-import kotlin.random.Random
 
 fun euclideanSelected(a: DoubleArray, b: DoubleArray, selected: List<Int>): Double {
     var sum = 0.0
@@ -16,7 +15,8 @@ fun predictKNNSelected(
     selected: List<Int>,
     k: Int = 3
 ): Int {
-    val heap = java.util.PriorityQueue<Pair<Double, Int>>(k + 1,
+    val heap = java.util.PriorityQueue<Pair<Double, Int>>(
+        k + 1,
         compareByDescending { it.first }
     )
 
@@ -26,7 +26,7 @@ fun predictKNNSelected(
         if (heap.size > k) heap.poll()
     }
 
-    val ones  = heap.count { it.second == 1 }
+    val ones = heap.count { it.second == 1 }
     val zeros = heap.size - ones
     return if (ones > zeros) 1 else 0
 }
@@ -46,40 +46,10 @@ fun buildFolds(dataset: List<Sample>, folds: Int = 10): List<FoldSplit> {
     return List(folds) { k ->
         FoldSplit(
             trainIndices = foldBuckets.filterIndexed { idx, _ -> idx != k }.flatten(),
-            testIndices  = foldBuckets[k]
+            testIndices = foldBuckets[k]
         )
     }
 }
-
-/*fun fitnessFunctionCV(
-    dataset: List<Sample>,
-    folds: List<FoldSplit>
-): (DoubleArray) -> Double {
-
-    return { position ->
-        val selected = decodePosition(position)
-        if (selected.isEmpty()) {
-            Double.MAX_VALUE
-        } else {
-            var totalCorrect = 0
-            var totalSamples = 0
-
-            for (fold in folds) {
-                // ✅ No array allocation — uses original features directly
-                val trainSamples = fold.trainIndices.map { dataset[it] }
-                val testSamples  = fold.testIndices.map  { dataset[it] }
-
-                for (t in testSamples) {
-                    if (predictKNNSelected(t, trainSamples, selected) == t.label)
-                        totalCorrect++
-                    totalSamples++
-                }
-            }
-
-            1.0 - totalCorrect.toDouble() / totalSamples
-        }
-    }
-}*/
 
 fun fitnessFunctionCV(
     dataset: List<Sample>,
@@ -96,7 +66,7 @@ fun fitnessFunctionCV(
 
             for (fold in folds) {
                 val trainSamples = fold.trainIndices.map { dataset[it] }
-                val testSamples  = fold.testIndices.map  { dataset[it] }
+                val testSamples = fold.testIndices.map { dataset[it] }
 
                 for (t in testSamples) {
                     if (predictKNNSelected(t, trainSamples, selected) == t.label)
@@ -105,8 +75,8 @@ fun fitnessFunctionCV(
                 }
             }
 
-            val errorRate     = 1.0 - totalCorrect.toDouble() / totalSamples
-            val featureRatio  = selected.size.toDouble() / 30.0
+            val errorRate = 1.0 - totalCorrect.toDouble() / totalSamples
+            val featureRatio = selected.size.toDouble() / 30.0
             0.99 * errorRate + 0.01 * featureRatio
         }
     }
@@ -118,11 +88,14 @@ fun evaluateSolutionCV(
     folds: List<FoldSplit>
 ): Metrics {
 
-    var tp = 0; var tn = 0; var fp = 0; var fn = 0
+    var tp = 0;
+    var tn = 0;
+    var fp = 0;
+    var fn = 0
 
     for (fold in folds) {
         val trainSamples = fold.trainIndices.map { dataset[it] }
-        val testSamples  = fold.testIndices.map  { dataset[it] }
+        val testSamples = fold.testIndices.map { dataset[it] }
 
         for (sample in testSamples) {
             val prediction = predictKNNSelected(sample, trainSamples, selectedFeatures)
@@ -135,9 +108,9 @@ fun evaluateSolutionCV(
         }
     }
 
-    val accuracy  = (tp + tn).toDouble() / (tp + tn + fp + fn)
+    val accuracy = (tp + tn).toDouble() / (tp + tn + fp + fn)
     val precision = if (tp + fp == 0) 0.0 else tp.toDouble() / (tp + fp)
-    val recall    = if (tp + fn == 0) 0.0 else tp.toDouble() / (tp + fn)
+    val recall = if (tp + fn == 0) 0.0 else tp.toDouble() / (tp + fn)
 
     return Metrics(accuracy, precision, recall, selectedFeatures.size)
 }

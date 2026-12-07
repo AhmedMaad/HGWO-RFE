@@ -2,8 +2,8 @@ import java.io.FileReader
 
 
 data class Sample(
-    val features: DoubleArray,
-    val label: Int
+    val features: DoubleArray, // 30 features
+    val label: Int // Benign or Malignant
 )
 
 
@@ -19,8 +19,8 @@ fun loadBreastCancerDataset(path: String): List<Sample> {
             val tokens = line.split(",")
 
             // Wisconsin dataset:
-            // M = malignant
-            // B = benign
+            // M = malignant = cancerous
+            // B = benign = not cancerous
             val label =
                 if (tokens[1] == "M") 1 else 0
 
