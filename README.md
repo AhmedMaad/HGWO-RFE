@@ -1,12 +1,12 @@
-\# HGWO-RFE: Hybrid Grey Wolf Optimizer with Red Fox Exploration
+# HGWO-RFE: Hybrid Grey Wolf Optimizer with Red Fox Exploration
 
 
 
-\*\*Author:\*\* Ahmed Atef  
+**Author:** Ahmed Atef  
 
-\*\*Language:\*\* Kotlin  
+**Language:** Kotlin  
 
-\*\*Research Domain:\*\* Medical Machine Learning / Feature Selection
+**Research Domain:** Medical Machine Learning / Feature Selection
 
 
 
@@ -14,7 +14,7 @@
 
 
 
-\## Overview
+## Overview
 
 
 
@@ -30,11 +30,11 @@ The proposed algorithm is evaluated using the Wisconsin Diagnostic Breast Cancer
 
 
 
-\## Proposed Methodology
+## Proposed Methodology
 
 
 
-\### Hybrid Optimization Mechanism
+### Hybrid Optimization Mechanism
 
 
 
@@ -42,9 +42,9 @@ HGWO-RFE combines two optimization mechanisms using a probabilistic selection st
 
 
 
-\- \*\*65% GWO:\*\* Wolves update their positions according to the three leading solutions (Alpha, Beta, and Delta), following the standard Grey Wolf Optimizer mathematical model.
+- **65% GWO:** Wolves update their positions according to the three leading solutions (Alpha, Beta, and Delta), following the standard Grey Wolf Optimizer mathematical model.
 
-\- \*\*35% Red Fox Exploration:\*\* Wolves independently explore new regions using a randomized movement mechanism inspired by the foraging behavior of red foxes.
+- **35% Red Fox Exploration:** Wolves independently explore new regions using a randomized movement mechanism inspired by the foraging behavior of red foxes.
 
 
 
@@ -52,7 +52,7 @@ The selection is performed independently for each wolf during every iteration.
 
 
 
-\### Red Fox Exploration
+### Red Fox Exploration
 
 
 
@@ -60,11 +60,11 @@ The Red Fox exploration operator updates the position of a wolf using:
 
 
 
-\\\[
+[
 
-x\_d^{new}=x\_d+r\_1(x\_{rand}-x\_d)\\cos(2\\pi r\_2)
+x_d^{new}=x_d+r_1(x_{rand}-x_d)\cos(2\pi r_2)
 
-\\]
+]
 
 
 
@@ -72,13 +72,13 @@ Where:
 
 
 
-\- \\(x\_d\\): Current position of the wolf in dimension \\(d\\).
+- (x_d): Current position of the wolf in dimension (d).
 
-\- \\(x\_{rand}\\): Randomly generated destination within the search space.
+- (x_{rand}): Randomly generated destination within the search space.
 
-\- \\(r\_1\\): Random influence factor in \\((-1,1)\\).
+- (r_1): Random influence factor in ((-1,1)).
 
-\- \\(r\_2\\): Random value in \\(\[0,1)\\).
+- (r_2): Random value in ([0,1)).
 
 
 
@@ -86,7 +86,7 @@ Unlike GWO, this operator does not depend on the positions of the Alpha, Beta, o
 
 
 
-\### GWO Optimization
+### GWO Optimization
 
 
 
@@ -98,15 +98,15 @@ The convergence parameter decreases throughout the optimization process:
 
 
 
-\\\[
+[
 
-a=2-\\frac{2t}{T}
+a=2-\frac{2t}{T}
 
-\\]
+]
 
 
 
-Where \\(t\\) represents the current iteration and \\(T\\) represents the maximum number of iterations.
+Where (t) represents the current iteration and (T) represents the maximum number of iterations.
 
 
 
@@ -114,7 +114,7 @@ The updated wolf position is calculated using the average of the three candidate
 
 
 
-\### Binary Feature Selection
+### Binary Feature Selection
 
 
 
@@ -126,17 +126,17 @@ The continuous positions are converted into binary feature-selection decisions u
 
 
 
-\- Position greater than 0.5: Feature selected (1).
+- Position greater than 0.5: Feature selected (1).
 
-\- Position less than or equal to 0.5: Feature not selected (0).
-
-
-
-Solutions are constrained to the search boundaries \\(\[0,1]\\).
+- Position less than or equal to 0.5: Feature not selected (0).
 
 
 
-\## Fitness Function
+Solutions are constrained to the search boundaries ([0,1]).
+
+
+
+## Fitness Function
 
 
 
@@ -148,11 +148,11 @@ The fitness function is defined as:
 
 
 
-\\\[
+[
 
-Fitness=0.99\\times ErrorRate+0.01\\times FeatureRatio
+Fitness=0.99\times ErrorRate+0.01\times FeatureRatio
 
-\\]
+]
 
 
 
@@ -160,11 +160,11 @@ Where:
 
 
 
-\\\[
+[
 
-FeatureRatio=\\frac{NumberOfSelectedFeatures}{30}
+FeatureRatio=\frac{NumberOfSelectedFeatures}{30}
 
-\\]
+]
 
 
 
@@ -176,7 +176,7 @@ The optimization process aims to minimize both classification error and the numb
 
 
 
-\## Dataset
+## Dataset
 
 
 
@@ -210,17 +210,17 @@ The classification labels are encoded as follows:
 
 
 
-\- Malignant (M): 1
+- Malignant (M): 1
 
-\- Benign (B): 0
-
-
-
-Dataset source: \[UCI Machine Learning Repository – WDBC](https://archive.ics.uci.edu/dataset/17/breast+cancer+wisconsin+diagnostic).
+- Benign (B): 0
 
 
 
-\## Experimental Configuration
+Dataset source: [UCI Machine Learning Repository – WDBC](https://archive.ics.uci.edu/dataset/17/breast+cancer+wisconsin+diagnostic).
+
+
+
+## Experimental Configuration
 
 
 
@@ -258,7 +258,7 @@ Each independent run generates a new randomized 10-fold partition, which is reus
 
 
 
-\## Experimental Results
+## Experimental Results
 
 
 
@@ -288,7 +288,7 @@ The experiments indicate that the feature selection process reduces the average 
 
 
 
-\### Comparison with Existing Methods
+### Comparison with Existing Methods
 
 
 
@@ -296,11 +296,11 @@ The research also compares HGWO-RFE with existing feature selection approaches, 
 
 
 
-\- Two-phase Mutation Grey Wolf Optimizer (TMGWO).
+- Two-phase Mutation Grey Wolf Optimizer (TMGWO).
 
-\- Improved Salp Swarm Algorithm (ISSA).
+- Improved Salp Swarm Algorithm (ISSA).
 
-\- Bare Bones Particle Swarm Optimization (BBPSO).
+- Bare Bones Particle Swarm Optimization (BBPSO).
 
 
 
@@ -308,7 +308,7 @@ The comparison uses previously published results reported in the thesis and is t
 
 
 
-\## Project Structure
+## Project Structure
 
 
 
@@ -340,15 +340,15 @@ HGWO-RFE/
 
 
 
-\## Requirements
+## Requirements
 
 
 
-\- Kotlin 2.2 or compatible Kotlin/JVM compiler.
+- Kotlin 2.2 or compatible Kotlin/JVM compiler.
 
-\- JDK compatible with the JVM 1.8 bytecode target.
+- JDK compatible with the JVM 1.8 bytecode target.
 
-\- IntelliJ IDEA or another Kotlin-compatible development environment.
+- IntelliJ IDEA or another Kotlin-compatible development environment.
 
 
 
@@ -356,11 +356,11 @@ The implementation uses Kotlin and Java standard libraries without requiring ext
 
 
 
-\## Running the Project
+## Running the Project
 
 
 
-1\. Clone the repository:
+1. Clone the repository:
 
 
 
@@ -372,15 +372,15 @@ git clone https://github.com/AhmedMaad/HGWO-RFE.git
 
 
 
-2\. Open the project using IntelliJ IDEA.
+2. Open the project using IntelliJ IDEA.
 
 
 
-3\. Ensure that `data.csv` is available in the project working directory.
+3. Ensure that `data.csv` is available in the project working directory.
 
 
 
-4\. Run `main.kt`.
+4. Run `main.kt`.
 
 
 
@@ -402,7 +402,7 @@ java -jar hgwo-rfe.jar
 
 
 
-\## Experimental Limitations
+## Experimental Limitations
 
 
 
@@ -410,17 +410,17 @@ The following limitations should be considered when interpreting the reported re
 
 
 
-\- The KNN classifier uses a fixed number of neighbors (\\(k=3\\)) without automated hyperparameter tuning.
+- The KNN classifier uses a fixed number of neighbors ((k=3)) without automated hyperparameter tuning.
 
-\- The same cross-validation folds are used during feature selection and final evaluation, which may result in slightly optimistic performance estimates.
+- The same cross-validation folds are used during feature selection and final evaluation, which may result in slightly optimistic performance estimates.
 
-\- The wrapper-based fitness evaluation introduces computational overhead because KNN is evaluated repeatedly throughout the optimization process.
+- The wrapper-based fitness evaluation introduces computational overhead because KNN is evaluated repeatedly throughout the optimization process.
 
-\- The comparison with TMGWO, ISSA, and BBPSO relies on previously published results rather than independent re-implementations.
+- The comparison with TMGWO, ISSA, and BBPSO relies on previously published results rather than independent re-implementations.
 
 
 
-\## Citation
+## Citation
 
 
 
@@ -452,7 +452,7 @@ An official research paper citation will be provided following publication.
 
 
 
-\## License
+## License
 
 
 
