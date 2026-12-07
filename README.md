@@ -1,6 +1,7 @@
 # HGWO-RFE: Hybrid Grey Wolf Optimizer with Red Fox Exploration
 
 
+**Supervisors:** Dr. Hanan Fahmy, Dr. Abdallah Elsayed
 
 **Author:** Ahmed Atef  
 
