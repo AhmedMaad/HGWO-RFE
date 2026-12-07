@@ -185,21 +185,13 @@ The proposed HGWO-RFE model is evaluated using the Wisconsin Diagnostic Breast C
 
 
 | Characteristic | Description |
-
 |---|---|
-
 | Dataset | WDBC |
-
 | Total samples | 569 |
-
 | Features | 30 |
-
 | Classes | 2 |
-
 | Malignant samples | 212 |
-
 | Benign samples | 357 |
-
 
 
 The dataset contains numerical measurements extracted from breast tumor cell nuclei.
@@ -229,29 +221,17 @@ The following parameters are used in the experiments:
 
 
 | Parameter | Value |
-
 |---|---:|
-
 | Population size | 50 |
-
 | Maximum iterations | 100 |
-
 | Independent runs | 30 |
-
 | Cross-validation folds | 10 |
-
 | GWO probability | 65% |
-
 | Red Fox probability | 35% |
-
 | KNN neighbors (k) | 3 |
-
 | Feature selection threshold | 0.5 |
-
 | Error rate weight | 0.99 |
-
 | Feature ratio weight | 0.01 |
-
 
 
 Each independent run generates a new randomized 10-fold partition, which is reused throughout that run's optimization and final evaluation.
@@ -267,17 +247,11 @@ The following results represent the mean performance across 30 independent runs,
 
 
 | Metric | Mean Result |
-
 |---|---:|
-
 | Accuracy | 94.79% |
-
 | Precision | 94.74% |
-
 | Recall | 91.08% |
-
 | Selected features | 3.8 / 30 |
-
 
 
 The proposed model demonstrates its ability to reduce the original feature set while maintaining competitive classification performance.
@@ -317,23 +291,14 @@ The comparison uses previously published results reported in the thesis and is t
 HGWO-RFE/
 
 │
-
 ├── src/
-
 │   ├── main.kt       # HGWO-RFE optimization algorithm
-
 │   ├── Dataset.kt    # Dataset loading and feature encoding
-
 │   ├── KNN.kt        # KNN classifier and cross-validation
-
 │   └── Metrics.kt    # Classification evaluation metrics
-
 │
-
 ├── data.csv          # WDBC dataset
-
 ├── .gitignore
-
 └── README.md
 
 ```
@@ -430,18 +395,11 @@ If you use HGWO-RFE in your research, please cite this repository:
 
 ```bibtex
 
-@software{atef\_hgwo\_rfe,
-
-&#x20; author = {Ahmed Atef},
-
-&#x20; title = {HGWO-RFE: Hybrid Grey Wolf Optimizer
-
-&#x20;          with Red Fox Exploration},
-
-&#x20; year = {2026},
-
-&#x20; url = {https://github.com/AhmedMaad/HGWO-RFE}
-
+@software{atef_hgwo_rfe,
+  author = {Ahmed Atef},
+  title = {HGWO-RFE: Hybrid Grey Wolf Optimizer with Red Fox Exploration},
+  year = {2026},
+  url = {https://github.com/AhmedMaad/HGWO-RFE}
 }
 
 ```
